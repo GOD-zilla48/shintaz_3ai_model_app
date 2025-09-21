@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'login_screen.dart';
+import 'dart:async';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -29,9 +30,11 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
 
     _animationController.forward();
 
-    // Navigate to Login after 3 seconds using named route
+    // Adjust delay based on actual loading (e.g., 3 seconds as minimum)
     Future.delayed(const Duration(seconds: 3), () {
-      Navigator.pushReplacementNamed(context, '/login');
+      if (mounted) {
+        Navigator.pushReplacementNamed(context, '/login');
+      }
     });
   }
 
@@ -51,7 +54,6 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              // Your Custom Logo (replace with your image)
               Container(
                 width: 120,
                 height: 120,
@@ -65,16 +67,15 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
                 ),
                 child: ClipOval(
                   child: Image.asset(
-                    'assets/splash_logo.png', // Replace with your custom logo
+                    'assets/splash_logo.png',
                     fit: BoxFit.cover,
                     width: 120,
                     height: 120,
                     errorBuilder: (context, error, stackTrace) {
-                      // Fallback if image doesn't exist
                       return Container(
                         color: Colors.transparent,
                         child: Icon(
-                          Icons.design_services, // Replace with your brand icon
+                          Icons.design_services,
                           size: 60,
                           color: Colors.white,
                         ),
