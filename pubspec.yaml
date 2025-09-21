@@ -37,3 +37,9 @@ flutter:
     - assets/models/lenet_digit_model.tflite      # Model 2: LeNet-5
     - assets/models/mobilenet_v2_mnist.tflite  # Your downloaded file
     - assets/images/background.jpg
+    - assets/images/dr_p_sridharan.jpg
+    - assets/images/thejas_vinod.jpg
+    - assets/images/indrajith_sreejith.jpg
+    - assets/images/sarang_sajeevan.jpg
+    - assets/images/sharo_rajesh.jpg
+    

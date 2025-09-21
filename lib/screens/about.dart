@@ -55,21 +55,39 @@ class AboutScreen extends StatelessWidget {
                         ),
                       ),
                       const SizedBox(height: 12),
-                      const Text(
-                        'Dr. P Sridharan',
-                        style: TextStyle(
-                          fontSize: 18,
-                          color: Colors.white,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                      const SizedBox(height: 8),
-                      const Text(
-                        'Guiding the team with expertise in AI and machine learning, ensuring the project’s success.',
-                        style: TextStyle(
-                          fontSize: 14,
-                          color: Colors.white70,
-                        ),
+                      Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          const CircleAvatar(
+                            radius: 30,
+                            backgroundImage: AssetImage('assets/images/dr_p_sridharan.jpg'),
+                            backgroundColor: Colors.transparent,
+                          ),
+                          const SizedBox(width: 16),
+                          const Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  'Dr. P Sridharan',
+                                  style: TextStyle(
+                                    fontSize: 18,
+                                    color: Colors.white,
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                                ),
+                                SizedBox(height: 8),
+                                Text(
+                                  'Guiding the team with expertise in AI and machine learning, ensuring the project’s success.',
+                                  style: TextStyle(
+                                    fontSize: 14,
+                                    color: Colors.white70,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ],
                       ),
                     ],
                   ),
@@ -97,25 +115,33 @@ class AboutScreen extends StatelessWidget {
                       _buildCreatorRow(
                         name: 'Indrajith Sreejith',
                         role: 'Lead Developer & Project Manager',
-                        description: 'Architect of the app, overseeing development and integrating advanced AI models.',
+                        description:
+                            'Architect of the app, overseeing development and integrating advanced AI models.',
+                        imagePath: 'assets/images/indrajith_sreejith.jpg',
                       ),
-                      const Divider(color: Colors.white24, height: 1), // Fixed typo from Changes to Colors
+                      const Divider(color: Colors.white24, height: 1),
                       _buildCreatorRow(
                         name: 'Sarang Sajeevan',
                         role: 'UI/UX Designer',
-                        description: 'Crafted the intuitive and visually appealing interface of Shintaz.',
+                        description:
+                            'Crafted the intuitive and visually appealing interface of Shintaz.',
+                        imagePath: 'assets/images/sarang_sajeevan.jpg',
                       ),
                       const Divider(color: Colors.white24, height: 1),
                       _buildCreatorRow(
                         name: 'Thejas Vinod',
-                        role: 'Machine Learning Engineer',
-                        description: 'Developed and optimized the TFLite models for digit recognition.',
+                        role: 'Content Provider',
+                        description:
+                            'Curates and develops the app\'s educational content and training datasets, ensuring a rich user experience.',
+                        imagePath: 'assets/images/thejas_vinod.jpg',
                       ),
                       const Divider(color: Colors.white24, height: 1),
                       _buildCreatorRow(
                         name: 'Sharo Rajesh',
                         role: 'Quality Assurance Lead',
-                        description: 'Ensured the app’s reliability through rigorous testing and feedback.',
+                        description:
+                            'Ensured the app’s reliability through rigorous testing and feedback.',
+                        imagePath: 'assets/images/sharo_rajesh.jpg',
                       ),
                     ],
                   ),
@@ -132,24 +158,17 @@ class AboutScreen extends StatelessWidget {
     required String name,
     required String role,
     required String description,
+    required String imagePath,
   }) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 12),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Container(
-            width: 50,
-            height: 50,
-            decoration: const BoxDecoration(
-              color: Color(0xFF9C27B0),
-              shape: BoxShape.circle,
-            ),
-            child: const Icon(
-              Icons.person,
-              color: Colors.white,
-              size: 30,
-            ),
+          CircleAvatar(
+            radius: 25,
+            backgroundImage: AssetImage(imagePath),
+            backgroundColor: Colors.transparent,
           ),
           const SizedBox(width: 16),
           Expanded(
